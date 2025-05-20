@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" type="text/css" href="index.css" />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+      integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+      crossorigin="anonymous"
+    />
+    <title>
+      Eigenvoice Synthesis based on Model Editing for Speaker Generation
+    </title>
+  </head>
+  <body>
+    <div class="container" style="max-width: 1200px">
+      <div class="row mt-5 mb-3">
+        <div class="col text-center">
+          <p class="h2 font-weight-normal">
+            Eigenvoice Synthesis based on Model Editing for Speaker
+            Generation<br />
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="container" style="max-width: 1100px">
+      <div class="col" style="padding-left: 35px; padding-right: 35px">
+        <div class="row text-center">
+          <div class="col">
+            <p class="h2 font-weight-bold">Audio Samples</p>
+          </div>
+        </div>
+        <div class="col" style="padding-left: 35px; padding-right: 35px">
+          <div style="flex: 1">
+            <div class="row" style="margin-top: 60px; margin-bottom: 20px">
+              <p class="h4 font-weight-normal">Random speaker generation</p>
+              <br />
+            </div>
+            <table border="1">
+              <tr>
+                <td>Base speaker (GT)</td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/GT/1.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/GT/2.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/GT/3.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/GT/4.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+              </tr>
+              <tr>
+                <td>Base speaker (TTS)</td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/base/1.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/base/2.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/base/3.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/base/4.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+              </tr>
+              <tr>
+                <td>Generated speaker <br />(x-vector)</td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/x-vector/1.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/x-vector/2.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/x-vector/3.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/x-vector/4.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+              </tr>
+              <tr>
+                <td>Generated speaker (proposed)</td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/generated/1.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/generated/2.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/generated/3.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+                <td>
+                  <audio
+                    controls
+                    controlsList="nodownload"
+                    style="
+                      display: inline-block;
+                      align-self: center;
+                      padding-top: 8px;
+                      padding-bottom: 8px;
+                      width: 200px;
+                    "
+                  >
+                    <source
+                      src="./samples/generated/4.wav"
+                      class="img-fluid rounded mx-auto d-block"
+                      alt="temp"
+                    />
+                  </audio>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+          <div class="row" style="margin-top: 60px; margin-bottom: 20px">            
+          </div>
+          <div class="col" style="padding-left: 35px; padding-right: 35px">
+            <div style="flex: 1">
+              <div class="row" style="margin-top: 60px; margin-bottom: 20px">
+                <p class="h4 font-weight-normal">Inverted speaker generation</p>
+                <br />
+              </div>
+            
+              <table border="1" cellpadding="5" cellspacing="0">
+                <tr>
+                  <td>Base speaker</td>
+                  <td>
+                    <audio
+                      controls
+                      controlsList="nodownload"
+                      style="
+                        display: inline-block;
+                        align-self: center;
+                        padding-top: 8px;
+                        padding-bottom: 8px;
+                        width: 200px;
+                      "
+                    >
+                      <source
+                        src="./samples/base/1.wav"
+                        class="img-fluid rounded mx-auto d-block"
+                        alt="temp"
+                      />
+                    </audio>
+                  </td>
+                  <td>
+                    <audio
+                      controls
+                      controlsList="nodownload"
+                      style="
+                        display: inline-block;
+                        align-self: center;
+                        padding-top: 8px;
+                        padding-bottom: 8px;
+                        width: 200px;
+                      "
+                    >
+                      <source
+                        src="./samples/base/2.wav"
+                        class="img-fluid rounded mx-auto d-block"
+                        alt="temp"
+                      />
+                    </audio>
+                  </td>
+                  <td>
+                    <audio
+                      controls
+                      controlsList="nodownload"
+                      style="
+                        display: inline-block;
+                        align-self: center;
+                        padding-top: 8px;
+                        padding-bottom: 8px;
+                        width: 200px;
+                      "
+                    >
+                      <source
+                        src="./samples/base/3.wav"
+                        class="img-fluid rounded mx-auto d-block"
+                        alt="temp"
+                      />
+                    </audio>
+                  </td>
+                  <td>
+                    <audio
+                      controls
+                      controlsList="nodownload"
+                      style="
+                        display: inline-block;
+                        align-self: center;
+                        padding-top: 8px;
+                        padding-bottom: 8px;
+                        width: 200px;
+                      "
+                    >
+                      <source
+                        src="./samples/base/4.wav"
+                        class="img-fluid rounded mx-auto d-block"
+                        alt="temp"
+                      />
+                    </audio>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Inverted speaker</td>
+                  <td>
+                    <audio
+                      controls
+                      controlsList="nodownload"
+                      style="
+                        display: inline-block;
+                        align-self: center;
+                        padding-top: 8px;
+                        padding-bottom: 8px;
+                        width: 200px;
+                      "
+                    >
+                      <source
+                        src="./samples/base_inverted/1.wav"
+                        class="img-fluid rounded mx-auto d-block"
+                        alt="temp"
+                      />
+                    </audio>
+                  </td>
+                  <td>
+                    <audio
+                      controls
+                      controlsList="nodownload"
+                      style="
+                        display: inline-block;
+                        align-self: center;
+                        padding-top: 8px;
+                        padding-bottom: 8px;
+                        width: 200px;
+                      "
+                    >
+                      <source
+                        src="./samples/base_inverted/2.wav"
+                        class="img-fluid rounded mx-auto d-block"
+                        alt="temp"
+                      />
+                    </audio>
+                  </td>
+                  <td>
+                    <audio
+                      controls
+                      controlsList="nodownload"
+                      style="
+                        display: inline-block;
+                        align-self: center;
+                        padding-top: 8px;
+                        padding-bottom: 8px;
+                        width: 200px;
+                      "
+                    >
+                      <source
+                        src="./samples/base_inverted/3.wav"
+                        class="img-fluid rounded mx-auto d-block"
+                        alt="temp"
+                      />
+                    </audio>
+                  </td>
+                  <td>
+                    <audio
+                      controls
+                      controlsList="nodownload"
+                      style="
+                        display: inline-block;
+                        align-self: center;
+                        padding-top: 8px;
+                        padding-bottom: 8px;
+                        width: 200px;
+                      "
+                    >
+                      <source
+                        src="./samples/base_inverted/4.wav"
+                        class="img-fluid rounded mx-auto d-block"
+                        alt="temp"
+                      />
+                    </audio>
+                  </td>
+                </tr>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
